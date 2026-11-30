@@ -122,7 +122,8 @@ Tested with villa at commit `0bddf27`, PyTorch 2.12, Kymatio 0.3.0 (which needs 
 - The best checkpoint was picked among four on the held-out regions themselves: the F1 is slightly optimistic.
 - Output is blocky at 8 px (one decision per pillar, bilinear upsampling). Strokes are blurrier than villa's.
 - Recall is the gap to villa: 0.806 against 0.844.
-- The scattering transform is the slowest stage and runs in float32.
+- **Small is not fast.** Speed has not been measured for this reader against villa's U-Net. Its 9 µm successor, the two-scale pillar reader published on the same account, has seventy times fewer parameters than villa's public 9 µm model and is nine times slower on the same GPU. The scattering transform runs in float32.
+- The reference is one run of villa's U-Net. On the successor's benchmark, two seeds of villa's public 9 µm model differ by up to 0.22 F1 on small held-out regions: the 0.02 gap above is not firmly established either way.
 - An ink map is not a reading. Only papyrologists validate text.
 
 ## Credits
